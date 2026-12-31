@@ -1,5 +1,5 @@
 <?php  
-	require __DIR__ . '/connect.php';
+	require 'connect.php';
 
 	$player_name = '';
 	$age = '';
@@ -17,10 +17,11 @@
 		exit();
 	};
 
-	$players = $pdo -> query("SELECT p.player_name, p.age, c.city_name FROM exam_players p INNER JOIN exam_cities c ON p.city_id = c.city_id;") -> fetchAll();
-
+	$sql = $pdo -> query("SELECT p.player_name, p.age, c.city_name FROM exam_players p INNER JOIN exam_cities c ON p.city_id = c.city_id;");
+	$players = $sql -> fetchAll()
 
 ?>
+
 <!DOCTYPE html>
 <html>
 <head>
@@ -50,7 +51,7 @@
 				<td><?=htmlspecialchars($player['age'])?></td>
 				<td><?=htmlspecialchars($player['city_name'])?></td>
 			</tr>
-		<? } ?>
+		<?php } ?>
 
 	</table>
 </body>
